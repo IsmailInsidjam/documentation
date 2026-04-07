@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- KPI Dashboard Form View -->
+    <record id="tt_kpi_dashboard_view_form" model="ir.ui.view">
+        <field name="name">tt.kpi.dashboard.form</field>
+        <field name="model">tt.kpi.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="KPI Dashboard">
+                <header>
+                    <button name="action_refresh_data" type="object" string="Refresh Data" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="KPI Lines" name="kpi_lines">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="kpi_type"/>
+                                    <field name="model_name"/>
+                                    <field name="field_name"/>
+                                    <field name="aggregate_func"/>
+                                    <field name="domain"/>
+                                    <field name="kpi_value_formatted" string="Current Value"/>
+                                    <field name="variation" string="Variation %"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- KPI Dashboard Tree View -->
+    <record id="tt_kpi_dashboard_view_tree" model="ir.ui.view">
+        <field name="name">tt.kpi.dashboard.tree</field>
+        <field name="model">tt.kpi.dashboard</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- KPI Dashboard Search View -->
+    <record id="tt_kpi_dashboard_view_search" model="ir.ui.view">
+        <field name="name">tt.kpi.dashboard.search</field>
+        <field name="model">tt.kpi.dashboard</field>
+        <field name="arch" type="xml">
+            <search string="Search Dashboards">
+                <field name="name"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- KPI Dashboard Action -->
+    <record id="tt_kpi_dashboard_action" model="ir.actions.act_window">
+        <field name="name">KPI Dashboards</field>
+        <field name="res_model">tt.kpi.dashboard</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="tt_kpi_dashboard_view_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first KPI Dashboard
+            </p>
+            <p>
+                Configure dashboards with custom KPIs to track your business metrics.
+            </p>
+        </field>
+    </record>
+
+    <!-- Dashboard View Type (Odoo 18 Enterprise Feature) -->
+    <!-- This demonstrates how to create a native dashboard view -->
+    <record id="tt_kpi_dashboard_view_dashboard" model="ir.ui.view">
+        <field name="name">tt.kpi.dashboard.dashboard</field>
+        <field name="model">tt.kpi.dashboard</field>
+        <field name="arch" type="xml">
+            <dashboard>
+                <templates>
+                    <t t-name="DashboardView">
+                        <div class="o_dashboard_view">
+                            <div class="o_dashboard_kpis">
+                                <t t-foreach="records" t-as="record">
+                                    <div class="o_kpi_card">
+                                        <h3><t t-esc="record.name"/></h3>
+                                        <div class="o_kpi_value">
+                                            <t t-esc="record.kpi_value_formatted"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </dashboard>
+        </field>
+    </record>
+
+</odoo>
